@@ -374,6 +374,10 @@ function Invoke-KiloLauncher {
 
     try { $Host.UI.RawUI.WindowTitle = 'Kilo Launcher' } catch {}
 
+    [Console]::Clear()
+    Write-Host 'Kilo Launcher' -ForegroundColor Cyan
+    Write-Host 'Starting Everything search...' -ForegroundColor DarkGray
+
     if (Initialize-Everything) {
         $folder = Show-KiloFolderPicker -InitialQuery $InitialQuery
         if (-not $folder) { return }
