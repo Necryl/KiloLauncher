@@ -21,7 +21,15 @@ The installer checks for Everything and the Kilo CLI and offers to install any t
 
 ## Install
 
-Run this in a terminal (PowerShell 7):
+### Setup app
+
+Download `KiloLauncherSetup.exe` from this repository and double-click it. If PowerShell 7 is not installed yet, the setup app offers to install it with `winget`.
+
+When run from a clone, it uses the `install.ps1` next to it; when downloaded on its own, it runs its bundled copy of the installer.
+
+### PowerShell
+
+Or run this in a terminal (PowerShell 7):
 
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Necryl/KiloLauncher/main/install.ps1 | iex"
@@ -29,7 +37,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercont
 
 The installer will:
 
-1. Copy `KiloLauncher.ps1` and `Everything.dll` to `%LOCALAPPDATA%\KiloLauncher`
+1. Copy `KiloLauncher.ps1`, `Everything.dll`, and `icon.ico` to `%LOCALAPPDATA%\KiloLauncher`
 2. Add a **Kilo Launcher** shortcut to the Start Menu and Desktop
 3. Offer to install Everything / the Kilo CLI if they are missing
 4. Restart Flow Launcher to reindex shortcuts if Flow Launcher is installed
@@ -53,6 +61,18 @@ pwsh -File .\install.ps1
 | `-Uninstall` | Remove the shortcuts and installed files |
 | `-Repo <owner/name>` | GitHub repo to download files from |
 | `-Branch <name>` | Git branch to download files from (default: `main`) |
+
+Options can also be passed to `KiloLauncherSetup.exe` and are forwarded to `install.ps1` (for example, `KiloLauncherSetup.exe -Uninstall`).
+
+### Build the setup app
+
+The setup app is written in Rust (`setup/`). To rebuild it:
+
+```powershell
+pwsh -File .\setup\build-setup.ps1
+```
+
+This requires Rust and the Windows SDK (`rc.exe`, used to embed the icon and version info), and copies `KiloLauncherSetup.exe` to the repository root.
 
 ## Usage
 
@@ -99,7 +119,10 @@ pwsh -NoProfile -Command "& ([scriptblock]::Create((irm https://raw.githubuserco
 | --- | --- |
 | `KiloLauncher.ps1` | The launcher itself: Everything search UI + starting `kilo` |
 | `Everything.dll` | The Everything SDK DLL from [voidtools](https://www.voidtools.com/support/everything/sdk/) (x64), used for folder search |
+| `icon.ico` | Kilo Launcher icon (Kilo logo with an `L` badge) used by the shortcuts |
 | `install.ps1` | One-command installer / uninstaller |
+| `KiloLauncherSetup.exe` | Double-click setup app; bundles `install.ps1` and offers to install PowerShell 7 if missing |
+| `setup/` | Rust source and build script for `KiloLauncherSetup.exe` |
 | `README.md` | This file |
 
 ## Credits and license

@@ -143,7 +143,7 @@ function Install-KiloCliIfMissing {
 function Install-Files {
     param([string]$Destination)
 
-    $files = @('KiloLauncher.ps1', 'Everything.dll')
+    $files = @('KiloLauncher.ps1', 'Everything.dll', 'icon.ico')
     $localSource = $null
     if ($PSScriptRoot -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'KiloLauncher.ps1'))) {
         $localSource = $PSScriptRoot
@@ -319,7 +319,8 @@ function Invoke-Installer {
     Write-Step 'Creating shortcuts'
     $shortcutArgs = "-NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
     $shortcutDescription = 'Search a folder with Everything and launch kilo there'
-    $iconLocation = "$pwshPath,0"
+    $iconPath = Join-Path $InstallDir 'icon.ico'
+    $iconLocation = if (Test-Path -LiteralPath $iconPath) { "$iconPath,0" } else { "$pwshPath,0" }
 
     New-Shortcut -ShortcutPath $startMenuShortcut -TargetPath $pwshPath -Arguments $shortcutArgs -WorkingDirectory $InstallDir -Description $shortcutDescription -IconLocation $iconLocation
     Write-Success "Start Menu shortcut: $startMenuShortcut"
